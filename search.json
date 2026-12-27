@@ -42,6 +42,12 @@
     "author": "CupX Co"
   },
   {
+    "name": "opennic",
+    "version": "1.0.0",
+    "description": "A Python toolkit for DNS and the OpenNIC alternative DNS ecosystem.",
+    "author": "Faisal Muzaffar"
+  },
+  {
     "name": "saad",
     "version": "1.0.0",
     "description": "Saad Py Pkg",

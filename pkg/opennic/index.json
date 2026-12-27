@@ -1,0 +1,18 @@
+{
+  "name": "opennic",
+  "version": "1.0.0",
+  "description": "A Python toolkit for DNS and the OpenNIC alternative DNS ecosystem.",
+  "author": "Faisal Muzaffar",
+  "license": "MIT",
+  "requires_python": ">=3.10",
+  "dependencies": [
+    "click<9",
+    ">=8.1",
+    "dnspython<3",
+    ">=2.6",
+    "httpx<1",
+    ">=0.27"
+  ],
+  "latest_wheel": "opennic-0.1.0-py3-none-any.whl",
+  "updated": "27-12-2026"
+}
