@@ -1,4 +1,11 @@
 {
+  "name": "hzz",
+  "version": "1.0.0",
+  "description": "Hzz Pkg Manager",
+  "author": "CupX Co",
+  "license": "MIT",
+  "requires_python": ">=3.8",
+  "dependencies": [],
   "latest_wheel": "hzz-1.0.0-py3-none-any.whl",
-  "version": "1.0.0"
+  "updated": "27-12-2026"
 }

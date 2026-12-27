@@ -1,4 +1,11 @@
 {
+  "name": "saad",
+  "version": "1.0.0",
+  "description": "Saad Py Pkg",
+  "author": "hqfm",
+  "license": "MIT",
+  "requires_python": ">=3.8",
+  "dependencies": [],
   "latest_wheel": "saad-1.0.0-py3-none-any.whl",
-  "version": "1.0.0"
+  "updated": "27-12-2026"
 }

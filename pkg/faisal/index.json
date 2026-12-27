@@ -1,4 +1,11 @@
 {
+  "name": "faisal",
+  "version": "1.0.0",
+  "description": "Faisal Muzaffar Python Pkg",
+  "author": "faisalmuzaffar",
+  "license": "MIT",
+  "requires_python": ">=3.8",
+  "dependencies": [],
   "latest_wheel": "faisal-1.0.0-py3-none-any.whl",
-  "version": "1.0.0"
+  "updated": "27-12-2026"
 }

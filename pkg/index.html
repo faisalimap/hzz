@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Package Directory — CupX HZZ</title>
+  <meta name="description" content="Browse all Python packages and wheels indexed in the CupX HZZ registry." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F8F5;
+      --surface: #FFFFFF;
+      --ink: #11120f;
+      --muted: #696b65;
+      --border: #E8E9E3;
+      --accent-green: #42D045;
+      --accent-blue: #76D0FA;
+      --accent-peach: #FBC494;
+      --accent-yellow: #FDFA4A;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(17, 18, 15, 0.04);
+      --shadow-md: 0 10px 26px rgba(17, 18, 15, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand span small {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav a.nav-cta {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nav a.nav-cta:hover {
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(17, 18, 15, 0.14);
+    }
+
+    /* ================= DIRECTORY HEADER & CONTROLS ================= */
+    .dir-hero {
+      padding: 12px 0 24px;
+    }
+
+    .dir-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 36px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .accent-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .accent-ribbon span:nth-child(1) { background: var(--accent-green); }
+    .accent-ribbon span:nth-child(2) { background: var(--accent-blue); }
+    .accent-ribbon span:nth-child(3) { background: var(--accent-peach); }
+    .accent-ribbon span:nth-child(4) { background: var(--accent-yellow); }
+
+    .dir-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .ecosystem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .pill-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .pill-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .pill-dots i:nth-child(1) { background: var(--accent-green); }
+    .pill-dots i:nth-child(2) { background: var(--accent-blue); }
+    .pill-dots i:nth-child(3) { background: var(--accent-peach); }
+    .pill-dots i:nth-child(4) { background: var(--accent-yellow); border: 1px solid rgba(17,18,15,0.15); }
+
+    .dir-top h1 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .dir-top p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    /* Search & Sort Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 44px 11px 42px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      pointer-events: none;
+    }
+
+    .sort-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .sort-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sort-btn:hover {
+      color: var(--ink);
+    }
+
+    .sort-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(17, 18, 15, 0.08);
+    }
+
+    /* ================= PACKAGE GRID ================= */
+    .pkg-section {
+      padding: 4px 0 48px;
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #d7d9d0;
+    }
+
+    .pkg-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--accent-green));
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pkg-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: inline-block;
+    }
+
+    .pkg-title:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pkg-author {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .version-badge {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-accent, var(--accent-blue));
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+
+    .pkg-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      min-height: 2.85em;
+      margin-top: 10px;
+    }
+
+    .pkg-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .meta-chip {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .pkg-bottom-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pkg-install-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px 8px 12px;
+      font-size: 0.81rem;
+    }
+
+    .pkg-install-bar code {
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-cli-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.14s ease;
+    }
+
+    .copy-cli-btn:hover {
+      background: var(--border);
+    }
+
+    /* Two Card Action Buttons */
+    .pkg-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-card-readme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-card-readme:hover {
+      background: var(--border);
+    }
+
+    .btn-card-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 11px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-card-open:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .state-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ================= GENERATED README MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 18, 15, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(17, 18, 15, 0.22);
+      position: relative;
+    }
+
+    .modal-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .modal-title-wrap h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-copy-md {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .modal-copy-md:hover {
+      background: var(--border);
+    }
+
+    .modal-close {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--border);
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .readme-rendered h4 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .readme-rendered p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .readme-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .readme-code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    .readme-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .spec-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-item strong {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .modal-foot {
+      padding: 14px 24px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-foot-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-wheel-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-green);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .btn-pkg-page {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    /* ================= COMPACT CUPX FOOTER ================= */
+    footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 20px 0 16px;
+    }
+
+    .footer-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .footer-brand .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .footer-brand .brand img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .footer-brand .brand span {
+      display: inline;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-bottom a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      .nav a:not(.nav-cta) {
+        display: none;
+      }
+      .dir-banner {
+        padding: 24px 20px;
+      }
+      .readme-spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header wrap">
+    <a class="brand" href="https://cupx.in/" aria-label="CupX home">
+      <img src="https://cupx.in/favicon.svg" alt="">
+      <span>CupX HZZ<small>A CupX Corporation registry</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/" class="active">Back to Hzz</a>
+      <a href="/#cli-setup">CLI setup</a>
+      <a href="https://cupx.in/" class="nav-cta">CupX home ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="dir-hero">
+      <div class="wrap">
+        <div class="dir-banner">
+          <div class="accent-ribbon" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="dir-top">
+            <div>
+              <div class="ecosystem-pill">
+                <span class="pill-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>CupX Corporation Registry Index</span>
+              </div>
+              <h1>Indexed Packages</h1>
+              <p>Live metadata resolved from <code class="mono">/search.json</code> and each package's <code class="mono">index.json</code>.</p>
+            </div>
+
+            <div class="count-badge">
+              <span class="status-dot"></span>
+              <span id="pkgCountLabel">Syncing registry...</span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-field">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Filter by package name, author, or description..."
+                autocomplete="off"
+                aria-label="Filter packages"
+              />
+              <span class="kbd-hint">/</span>
+            </div>
+
+            <div class="sort-group" role="group" aria-label="Sort packages">
+              <button type="button" class="sort-btn active" data-sort="alpha">A–Z</button>
+              <button type="button" class="sort-btn" data-sort="date">By Date</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pkg-section">
+      <div class="wrap">
+        <div class="pkg-grid" id="pkgGrid">
+          <div class="state-box">Fetching <code class="mono">/search.json</code> and resolving package manifests...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- README Popup Modal -->
+  <div class="modal-backdrop" id="readmeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="accent-ribbon" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h3 id="modalTitle">README.md</h3>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="modal-copy-md" id="copyMdBtn">Copy Markdown</button>
+          <button type="button" class="modal-close" id="modalClose" aria-label="Close README">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <span class="mono" style="font-size: 0.78rem; color: var(--muted);" id="modalJsonPath">/pkg/amu/index.json</span>
+        <div class="modal-foot-links">
+          <a href="#" class="btn-wheel-dl" id="modalWheelLink">Download .whl ↓</a>
+          <a href="#" class="btn-pkg-page" id="modalPageLink">Open Package →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="https://cupx.in/">
+            <img src="https://cupx.in/favicon.svg" alt="CupX logo">
+            <span>CupX</span>
+          </a>
+          <p>Software, tools and ideas.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://cupx.in/#products">Products</a>
+          <a href="https://cupx.in/about">About</a>
+          <a href="https://cupx.in/contact">Contact</a>
+          <a href="https://tools.cupx.in">Tools</a>
+          <a href="https://auth.cupx.in">Account</a>
+          <a href="https://cupx.in/privacy">Privacy</a>
+          <a href="https://cupx.in/terms">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> CupX Corporation. All rights reserved.</span>
+        <a href="https://github.com/erfaisal" target="_blank" rel="noopener">@erfaisal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const ACCENTS = ['#42D045', '#76D0FA', '#FBC494', '#FDFA4A'];
+    let packagesData = [];
+    let currentSort = 'alpha'; // 'alpha' (default) | 'date'
+    let activeMarkdown = '';
+
+    const pkgGrid = document.getElementById('pkgGrid');
+    const pkgCountLabel = document.getElementById('pkgCountLabel');
+    const searchInput = document.getElementById('searchInput');
+    const sortButtons = document.querySelectorAll('.sort-btn');
+
+    const readmeModal = document.getElementById('readmeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalJsonPath = document.getElementById('modalJsonPath');
+    const modalWheelLink = document.getElementById('modalWheelLink');
+    const modalPageLink = document.getElementById('modalPageLink');
+    const modalClose = document.getElementById('modalClose');
+    const copyMdBtn = document.getElementById('copyMdBtn');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Parse "DD-MM-YYYY" (e.g. "27-12-2026") or "YYYY-MM-DD" into timestamp
+    function parseUpdatedDate(dateStr) {
+      if (!dateStr) return 0;
+      const clean = String(dateStr).trim();
+      const parts = clean.split(/[-/]/);
+      if (parts.length === 3) {
+        if (parts[0].length === 4) {
+          return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getTime() || 0;
+        }
+        if (parts[2].length === 4) {
+          return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0])).getTime() || 0;
+        }
+      }
+      const parsed = Date.parse(clean);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function buildReadmeMarkdown(pkg) {
+      const deps = Array.isArray(pkg.dependencies) && pkg.dependencies.length
+        ? pkg.dependencies.map((d) => `- \`${d}\``).join('\n')
+        : '_None (zero external dependencies)_';
+
+      const wheelLine = pkg.latest_wheel
+        ? `- **Latest Wheel:** \`${pkg.latest_wheel}\` (https://hzz.cupx.in/pkg/${pkg.name}/${pkg.latest_wheel})`
+        : '';
+
+      return [
+        `# ${pkg.name} v${pkg.version || '1.0.0'}`,
+        '',
+        pkg.description || `Python package hosted on the CupX HZZ registry.`,
+        '',
+        '## Installation',
+        '```bash',
+        `hzz install ${pkg.name}`,
+        '```',
+        '',
+        '## Package Metadata',
+        `- **Author:** ${pkg.author || 'CupX Corporation'}`,
+        `- **Version:** ${pkg.version || '1.0.0'}`,
+        `- **License:** ${pkg.license || 'MIT'}`,
+        `- **Requires Python:** ${pkg.requires_python || '>=3.8'}`,
+        `- **Last Updated:** ${pkg.updated || 'N/A'}`,
+        wheelLine,
+        '',
+        '## Dependencies',
+        deps
+      ].filter(Boolean).join('\n');
+    }
+
+    function openReadmeModal(pkg) {
+      const slug = encodeURIComponent(pkg.name);
+      const wheelName = pkg.latest_wheel || `${pkg.name}-${pkg.version || '1.0.0'}-py3-none-any.whl`;
+      const depsList = Array.isArray(pkg.dependencies) && pkg.dependencies.length
+        ? pkg.dependencies.map((d) => `<code class="mono">${escapeHtml(d)}</code>`).join(', ')
+        : 'None';
+
+      activeMarkdown = buildReadmeMarkdown(pkg);
+      modalTitle.textContent = `${pkg.name} — README.md`;
+      modalJsonPath.textContent = `/pkg/${pkg.name}/index.json`;
+      modalWheelLink.href = `/pkg/${slug}/${encodeURIComponent(wheelName)}`;
+      modalWheelLink.textContent = `Download ${wheelName} ↓`;
+      modalPageLink.href = `/pkg/${slug}/`;
+
+      modalBody.innerHTML = `
+        <div class="readme-rendered">
+          <h4>${escapeHtml(pkg.name)} <span style="font-weight: 500; color: var(--muted); font-size: 1rem;">v${escapeHtml(pkg.version || '1.0.0')}</span></h4>
+          <p>${escapeHtml(pkg.description || 'Python package hosted on the CupX HZZ registry.')}</p>
+        </div>
+
+        <div>
+          <div class="readme-section-title">Install via HZZ CLI</div>
+          <pre class="readme-code-block mono">hzz install ${escapeHtml(pkg.name)}</pre>
+        </div>
+
+        <div>
+          <div class="readme-section-title">Manifest Details (from index.json)</div>
+          <div class="readme-spec-grid">
+            <div class="spec-item">
+              <span>Author</span>
+              <strong>${escapeHtml(pkg.author || 'CupX Corporation')}</strong>
+            </div>
+            <div class="spec-item">
+              <span>Updated</span>
+              <strong class="mono">${escapeHtml(pkg.updated || 'N/A')}</strong>
+            </div>
+            <div class="spec-item">
+              <span>License</span>
+              <strong>${escapeHtml(pkg.license || 'MIT')}</strong>
+            </div>
+            <div class="spec-item">
+              <span>Requires Python</span>
+              <strong class="mono">${escapeHtml(pkg.requires_python || '>=3.8')}</strong>
+            </div>
+            <div class="spec-item" style="grid-column: 1 / -1;">
+              <span>Latest Wheel</span>
+              <strong class="mono">${escapeHtml(wheelName)}</strong>
+            </div>
+            <div class="spec-item" style="grid-column: 1 / -1;">
+              <span>Dependencies</span>
+              <strong>${depsList}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+
+      readmeModal.classList.add('open');
+    }
+
+    function getFilteredAndSorted() {
+      const q = searchInput.value.trim().toLowerCase();
+      let list = packagesData.filter((p) => {
+        if (!q) return true;
+        return (
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.author || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q) ||
+          (p.license || '').toLowerCase().includes(q)
+        );
+      });
+
+      list = [...list].sort((a, b) => {
+        if (currentSort === 'date') {
+          const diff = parseUpdatedDate(b.updated) - parseUpdatedDate(a.updated);
+          if (diff !== 0) return diff;
+        }
+        return (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' });
+      });
+
+      return list;
+    }
+
+    function renderGrid() {
+      const list = getFilteredAndSorted();
+      pkgCountLabel.textContent = `${list.length} ${list.length === 1 ? 'package' : 'packages'}`;
+
+      if (!list.length) {
+        pkgGrid.innerHTML = `<div class="state-box">No packages matched your search query.</div>`;
+        return;
+      }
+
+      pkgGrid.innerHTML = list.map((pkg, idx) => {
+        const accent = ACCENTS[idx % ACCENTS.length];
+        const name = escapeHtml(pkg.name);
+        const slug = encodeURIComponent(pkg.name);
+        const version = escapeHtml(pkg.version || '1.0.0');
+        const author = escapeHtml(pkg.author || 'CupX Corporation');
+        const desc = escapeHtml(pkg.description || 'Python package hosted on the CupX HZZ registry.');
+        const updated = pkg.updated ? escapeHtml(pkg.updated) : null;
+        const license = pkg.license ? escapeHtml(pkg.license) : null;
+        const pyReq = pkg.requires_python ? escapeHtml(pkg.requires_python) : null;
+        const cmd = `hzz install ${pkg.name}`;
+
+        return `
+          <article class="pkg-card" style="--card-accent: ${accent};">
+            <div>
+              <div class="pkg-top">
+                <div>
+                  <a href="/pkg/${slug}/" class="pkg-title">${name}</a>
+                  <div class="pkg-author">by ${author}</div>
+                </div>
+                <span class="version-badge mono">v${version}</span>
+              </div>
+
+              <p class="pkg-desc">${desc}</p>
+
+              <div class="pkg-meta-chips">
+                ${updated ? `<span class="meta-chip mono">Updated: ${updated}</span>` : ''}
+                ${license ? `<span class="meta-chip">${license}</span>` : ''}
+                ${pyReq ? `<span class="meta-chip mono">Python ${pyReq}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="pkg-bottom-area">
+              <div class="pkg-install-bar">
+                <code class="mono">${escapeHtml(cmd)}</code>
+                <button type="button" class="copy-cli-btn" data-copy="${escapeHtml(cmd)}">Copy</button>
+              </div>
+
+              <div class="pkg-actions">
+                <button type="button" class="btn-card-readme" data-pkg-name="${name}">README</button>
+                <a href="/pkg/${slug}/" class="btn-card-open">Open Package →</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Event Delegation for Copy & README Popup
+    pkgGrid.addEventListener('click', async (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        try {
+          await navigator.clipboard.writeText(copyBtn.getAttribute('data-copy'));
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1400);
+        } catch {}
+        return;
+      }
+
+      const readmeBtn = e.target.closest('[data-pkg-name]');
+      if (readmeBtn) {
+        const pkgName = readmeBtn.getAttribute('data-pkg-name');
+        const pkg = packagesData.find((p) => p.name === pkgName);
+        if (pkg) openReadmeModal(pkg);
+      }
+    });
+
+    // Sort Toggle
+    sortButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sortButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSort = btn.getAttribute('data-sort');
+        renderGrid();
+      });
+    });
+
+    // Live Search & Query Param Support (?q=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('q')) {
+      searchInput.value = urlParams.get('q') || '';
+    }
+
+    searchInput.addEventListener('input', () => {
+      renderGrid();
+    });
+
+    // Copy Markdown inside Modal
+    copyMdBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(activeMarkdown);
+        const orig = copyMdBtn.textContent;
+        copyMdBtn.textContent = 'Copied!';
+        setTimeout(() => { copyMdBtn.textContent = orig; }, 1400);
+      } catch {}
+    });
+
+    // Modal Close Controls
+    modalClose.addEventListener('click', () => readmeModal.classList.remove('open'));
+    readmeModal.addEventListener('click', (e) => {
+      if (e.target === readmeModal) readmeModal.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput && !readmeModal.classList.contains('open')) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && readmeModal.classList.contains('open')) {
+        readmeModal.classList.remove('open');
+      }
+    });
+
+    // Load /search.json then fetch each /pkg/<name>/index.json
+    async function initRegistry() {
+      try {
+        const res = await fetch('/search.json');
+        if (!res.ok) throw new Error('Unable to load /search.json');
+        const searchList = await res.json();
+
+        if (!Array.isArray(searchList) || !searchList.length) {
+          packagesData = [];
+          renderGrid();
+          return;
+        }
+
+        const detailedResults = await Promise.allSettled(
+          searchList.map(async (entry) => {
+            const slug = encodeURIComponent(entry.name);
+            const idxRes = await fetch(`/pkg/${slug}/index.json`);
+            if (!idxRes.ok) return entry;
+            const detail = await idxRes.json();
+            return { ...entry, ...detail };
+          })
+        );
+
+        packagesData = detailedResults.map((r, i) =>
+          r.status === 'fulfilled' ? r.value : searchList[i]
+        );
+
+        renderGrid();
+      } catch (err) {
+        pkgCountLabel.textContent = 'Registry offline';
+        pkgGrid.innerHTML = `<div class="state-box">Failed to load <code class="mono">/search.json</code>. Ensure the registry index exists.</div>`;
+      }
+    }
+
+    initRegistry();
+  </script>
+</body>
+</html>

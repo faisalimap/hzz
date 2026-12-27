@@ -1,92 +1,501 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>hzz Package Manager | CupX Corporation</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <meta name="description" content="Download hzz, the official Windows package manager for the CupX ecosystem.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CupX HZZ — Python Package Registry</title>
+  <meta name="description" content="CupX HZZ is a lightweight Python package registry and CLI installer. Browse wheels and install packages in seconds." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #F8F8F5;
+      --surface: #FFFFFF;
+      --ink: #11120f;
+      --muted: #696b65;
+      --border: #E8E9E3;
+      --accent-green: #42D045;
+      --accent-blue: #76D0FA;
+      --accent-peach: #FBC494;
+      --accent-yellow: #FDFA4A;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(17, 18, 15, 0.04);
+      --shadow-lg: 0 16px 38px rgba(17, 18, 15, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #0f172a;
-      color: #e5e7eb;
-    }
-
-    /* 1.4x Scaled Header */
-    header {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 28px; /* Scaled 1.4x */
-      background-color: #020617;
+      flex-direction: column;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 31px; /* Scaled 1.4x from 22px */
-      color: #38bdf8;
-    }
-
-    header a {
-      color: #38bdf8;
+    a {
+      color: inherit;
       text-decoration: none;
-      font-size: 20px; /* Scaled 1.4x from 14px */
     }
 
-    main {
-      max-width: 1000px;
-      margin: auto;
-      padding: 40px 20px;
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    /* Search System Styles */
-    .search-section {
-      max-width: 600px;
-      margin: 0 auto 50px auto;
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand span small {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .nav a.nav-cta {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nav a.nav-cta:hover {
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(17, 18, 15, 0.14);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 12px 0 32px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
       position: relative;
+    }
+
+    .accent-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-radius: 25px 25px 0 0;
+      overflow: hidden;
+    }
+
+    .accent-ribbon span:nth-child(1) { background: var(--accent-green); }
+    .accent-ribbon span:nth-child(2) { background: var(--accent-blue); }
+    .accent-ribbon span:nth-child(3) { background: var(--accent-peach); }
+    .accent-ribbon span:nth-child(4) { background: var(--accent-yellow); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .ecosystem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .pill-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .pill-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .pill-dots i:nth-child(1) { background: var(--accent-green); }
+    .pill-dots i:nth-child(2) { background: var(--accent-blue); }
+    .pill-dots i:nth-child(3) { background: var(--accent-peach); }
+    .pill-dots i:nth-child(4) { background: var(--accent-yellow); border: 1px solid rgba(17,18,15,0.15); }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(17, 18, 15, 0.14);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      transition: background 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* Compact CLI Setup Card */
+    .setup-card {
+      min-width: 0;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setup-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .setup-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .setup-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .os-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--accent-blue);
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px 9px 12px;
+    }
+
+    .cmd-code {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.8rem;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cmd-code .prompt {
+      color: var(--muted);
+      margin-right: 6px;
+      user-select: none;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--border);
+    }
+
+    .installer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--accent-green);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .installer-link:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO SEARCH BAR ================= */
+    .hero-search-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 30;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
     }
 
     .search-input {
       width: 100%;
-      padding: 16px 20px;
-      font-size: 16px;
-      background-color: #020617;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      color: #f8fafc;
-      box-sizing: border-box;
-      transition: border-color 0.2s;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 46px 12px 42px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
     .search-input:focus {
-      outline: none;
-      border-color: #38bdf8;
+      border-color: var(--ink);
+      background: var(--surface);
     }
 
-    .search-results {
+    .kbd-hint {
       position: absolute;
-      top: 60px;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      pointer-events: none;
+    }
+
+    .search-submit-btn {
+      flex-shrink: 0;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .search-submit-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    /* Live Search Results Dropdown */
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
       left: 0;
       right: 0;
-      background-color: #020617;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      max-height: 350px;
-      overflow-y: auto;
-      z-index: 50;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
       display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
 
-    .search-item {
-      padding: 15px 20px;
-      border-bottom: 1px solid #1e293b;
-      cursor: pointer;
+    .search-dropdown.open {
       display: block;
-      text-decoration: none;
-      transition: background-color 0.2s;
+    }
+.search-dropdown-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.search-dropdown-list > * + * {
+  border-top: 1px solid var(--border);
+}
+    .search-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.14s ease;
     }
 
     .search-item:last-child {
@@ -94,293 +503,541 @@
     }
 
     .search-item:hover {
-      background-color: #0f172a;
+      background: var(--bg);
     }
 
-    .search-item-title {
-      color: #38bdf8;
-      font-weight: bold;
-      font-size: 16px;
-      margin-bottom: 4px;
+    .search-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .search-item-top {
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
     }
 
-    .search-item-version {
-      color: #94a3b8;
-      font-size: 12px;
+    .search-item-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .search-item-ver {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--ink);
     }
 
     .search-item-desc {
-      color: #cbd5e1;
-      font-size: 13px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-copy-cmd {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .search-copy-cmd:hover {
+      background: var(--border);
+    }
+
+    .search-dropdown-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .search-dropdown-foot a {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .search-empty {
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ================= GUIDE SECTION ================= */
+    .section {
+      padding: 8px 0 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .section-head a:hover {
+      color: var(--ink);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .guide-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .guide-card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .guide-card a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ================= COMPACT CUPX FOOTER ================= */
+    footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 20px 0 16px;
+    }
+
+    .footer-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .footer-brand .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .footer-brand .brand img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .footer-brand .brand span {
+      display: inline;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.82rem;
       margin: 0;
     }
 
-    /* General Typography & Layout */
-    h2 {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #94a3b8;
-      margin-bottom: 40px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 25px;
-    }
-
-    .card {
-      background-color: #020617;
-      padding: 25px;
-      border-radius: 10px;
-      border: 1px solid #1e293b;
-    }
-
-    .card h3 {
-      margin-top: 0;
-      color: #f8fafc;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 10px 16px;
-      background: #38bdf8;
-      color: #020617;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: opacity 0.2s;
-    }
-
-    .btn:hover {
-      opacity: 0.9;
-    }
-
-    .warning-box {
-      margin-top: 20px;
-      padding: 15px;
-      background-color: #1e293b;
-      border-left: 4px solid #3b82f6;
-      border-radius: 4px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    
-    .warning-box strong {
-      color: #f8fafc;
-    }
-
-    /* Code Block Styles */
-    .code-container {
-      position: relative;
-      background-color: #0f172a;
-      border: 1px solid #1e293b;
-      border-radius: 6px;
-      padding: 12px;
-      margin-top: 15px;
+    .footer-links {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      gap: 8px 16px;
     }
 
-    .code-container code {
-      font-family: monospace;
-      color: #4ade80;
-      font-size: 13px;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding-right: 40px; /* Space for the copy button */
+    .footer-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
     }
 
-    .copy-btn {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 5px;
-      border-radius: 4px;
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      padding-top: 10px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .copy-btn:hover {
-      background-color: #1e293b;
+    .footer-bottom a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
 
-    .copy-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: #94a3b8;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .footer-bottom a:hover {
+      color: var(--ink);
     }
 
-    .copy-btn:hover svg {
-      stroke: #38bdf8;
+    @media (max-width: 840px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 13px;
-      background-color: #020617;
-      opacity: 0.8;
-      margin-top: 40px;
+    @media (max-width: 640px) {
+      .nav a:not(.nav-cta) {
+        display: none;
+      }
+      .hero-card {
+        padding: 26px 20px;
+      }
+      .search-copy-cmd {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>CupX hzz</h1>
-  <a href="https://cupx.in">← Back to Home</a>
-</header>
+  <header class="site-header wrap">
+    <a class="brand" href="https://cupx.in/" aria-label="CupX home">
+      <img src="https://cupx.in/favicon.svg" alt="">
+      <span>CupX HZZ<small>A CupX Corporation registry</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/pkg">Packages</a>
+      <a href="#cli-setup">CLI setup</a>
+      <a href="https://cupx.in/" class="nav-cta">CupX home ↗</a>
+    </nav>
+  </header>
 
-<main>
-
-  <!-- Search System -->
-  <div class="search-section">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search CupX packages (e.g. fm, faisal)..." autocomplete="off">
-    <div id="searchResults" class="search-results"></div>
-  </div>
-
-  <h2>Install hzz</h2>
-  <p class="subtitle">The official package manager for the CupX ecosystem.</p>
-
-  <div class="cards">
-    <!-- Card 1: Direct Download -->
-    <div class="card">
-      <h3>Manual Download</h3>
-      <p>Download the standard Windows installer. Recommended for most users.</p>
-      <a href="https://hzz.cupx.in/install/hzz-installer.exe" class="btn">Download Installer (.exe)</a>
-      
-      <div class="warning-box">
-        <strong>⚠️ SmartScreen Notice:</strong><br><br>
-        Because this is an independent open-source tool, Windows may show a blue warning screen when you open the installer.<br><br>
-        To proceed: Click <strong>"More info"</strong>, then click <strong>"Run anyway"</strong>.
-      </div>
-    </div>
-
-    <!-- Card 2: PowerShell Install -->
-    <div class="card">
-      <h3>Terminal Quick Install</h3>
-      <p>Open Windows PowerShell and paste this command to automatically download and launch the installer.</p>
-      
-      <div class="code-container">
-        <code id="installCommand">iwr -useb https://hzz.cupx.in/install/hzz-installer.exe -OutFile hzz-installer.exe; .\hzz-installer.exe</code>
-        <!-- Fixed Copy Button -->
-        <button class="copy-btn" onclick="copyCode('installCommand', this)" title="Copy to clipboard">
-          <svg viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-</main>
-
-<footer>
-  © 2026 CupX Corporation · All rights reserved
-</footer>
-
-<script>
-  // --- COPY BUTTON LOGIC ---
-  function copyCode(elementId, btnElement) {
-    const codeText = document.getElementById(elementId).innerText;
-    navigator.clipboard.writeText(codeText).then(() => {
-      const originalSVG = btnElement.innerHTML;
-      // Change icon to a green checkmark
-      btnElement.innerHTML = `<svg viewBox="0 0 24 24" style="stroke: #4ade80;"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-      
-      // Revert back after 2 seconds
-      setTimeout(() => {
-        btnElement.innerHTML = originalSVG;
-      }, 2000);
-    }).catch(err => {
-      console.error("Failed to copy text: ", err);
-    });
-  }
-
-  // --- SEARCH SYSTEM LOGIC ---
-  let packageData = [];
-
-  // 1. Fetch the data from search.json when the page loads
-  fetch('/search.json')
-    .then(response => response.json())
-    .then(data => {
-      packageData = data;
-    })
-    .catch(err => console.error("Could not load search data:", err));
-
-  const searchInput = document.getElementById('searchInput');
-  const searchResults = document.getElementById('searchResults');
-
-  // 2. Listen for typing in the search bar
-  searchInput.addEventListener('input', function() {
-    const query = this.value.toLowerCase().trim();
-    
-    // Hide results if input is empty
-    if (query.length === 0) {
-      searchResults.style.display = 'none';
-      return;
-    }
-
-    // 3. Filter packages based on query
-    const filtered = packageData.filter(pkg => {
-      return (pkg.name && pkg.name.toLowerCase().includes(query)) ||
-             (pkg.description && pkg.description.toLowerCase().includes(query)) ||
-             (pkg.author && pkg.author.toLowerCase().includes(query));
-    });
-
-    // 4. Render the results
-    renderResults(filtered);
-  });
-
-  function renderResults(results) {
-    searchResults.innerHTML = '';
-
-    if (results.length === 0) {
-      searchResults.innerHTML = '<div style="padding: 15px 20px; color: #94a3b8; font-size: 14px;">No packages found matching your search.</div>';
-    } else {
-      results.forEach(pkg => {
-        const a = document.createElement('a');
-        a.href = `/pkg/${pkg.name}/index.html`; // Directs user to the package page
-        a.className = 'search-item';
-        a.innerHTML = `
-          <div class="search-item-title">
-            <span>${pkg.name}</span>
-            <span class="search-item-version">v${pkg.version}</span>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-card">
+          <div class="accent-ribbon" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
           </div>
-          <p class="search-item-desc">${pkg.description}</p>
-        `;
-        searchResults.appendChild(a);
-      });
-    }
-    
-    searchResults.style.display = 'block';
-  }
 
-  // Hide search results dropdown if user clicks anywhere else on the page
-  document.addEventListener('click', function(e) {
-    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
-      searchResults.style.display = 'none';
-    }
-  });
-</script>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="ecosystem-pill">
+                <span class="pill-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>A CupX Ecosystem Service</span>
+              </div>
+              <h1>Python packages, delivered fast.</h1>
+              <p>HZZ is the lightweight package registry and CLI installer built by CupX. Browse indexed wheels, inspect metadata, and install directly from your terminal.</p>
+              <div class="hero-actions">
+                <a href="/pkg" class="btn-primary">Browse Packages →</a>
+                <a href="#cli-setup" class="btn-secondary">CLI Setup Guide</a>
+              </div>
+            </div>
 
+            <div class="setup-card">
+              <div class="setup-card-head">
+                <span class="setup-label">
+                  <span class="setup-dot"></span>
+                  <span>CLI Installer</span>
+                </span>
+                <span class="os-tag">Windows</span>
+              </div>
+
+              <div class="cmd-box">
+                <code class="cmd-code mono" title="irm https://hzz.cupx.in/install/hzz-installer.exe -OutFile hzz-installer.exe; .\hzz-installer.exe"><span class="prompt">&gt;</span>irm https://hzz.cupx.in/install/hzz-installer.exe -OutFile hzz-installer.exe; .\hzz-installer.exe</code>
+                <button type="button" class="copy-btn" id="copyInstallerBtn">Copy</button>
+              </div>
+
+              <a href="https://hzz.cupx.in/install/hzz-installer.exe" class="installer-link">
+                <span>Download hzz-installer.exe</span>
+                <span>↓</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Package Search Bar -->
+          <div class="hero-search-section" id="searchBoxWrap">
+            <form class="search-form" action="/pkg" method="get" id="pkgSearchForm">
+              <div class="search-field">
+                <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  type="search"
+                  name="q"
+                  id="pkgSearchInput"
+                  class="search-input"
+                  placeholder="Search packages by name, author, or description..."
+                  autocomplete="off"
+                  aria-label="Search HZZ packages"
+                />
+                <span class="kbd-hint">/</span>
+              </div>
+              <button type="submit" class="search-submit-btn">Search</button>
+            </form>
+
+            <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Matching packages">
+              <div class="search-dropdown-list" id="searchResultsList"></div>
+              <div class="search-dropdown-foot">
+                <span id="searchMatchCount">0 matches</span>
+                <a href="/pkg" id="searchViewAllLink">Open in /pkg →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cli-setup">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Quick Start with HZZ</h2>
+          <a href="/pkg">View package index →</a>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="step-chip" style="background: var(--accent-green);">1</span>
+            <h3>Install the HZZ CLI</h3>
+            <p>Copy the PowerShell command above or run <code class="mono">hzz-installer.exe</code> to add <code class="mono">hzz</code> to your Windows PATH.</p>
+          </div>
+          <div class="guide-card">
+            <span class="step-chip" style="background: var(--accent-blue);">2</span>
+            <h3>Install Any Package</h3>
+            <p>Run <code class="mono">hzz install &lt;package&gt;</code> in your terminal to fetch the latest wheel from <code class="mono">hzz.cupx.in</code> into <code class="mono">site-packages</code>.</p>
+          </div>
+          <div class="guide-card">
+            <span class="step-chip" style="background: var(--accent-peach);">3</span>
+            <h3>Explore the Registry</h3>
+            <p>Open the <a href="/pkg">package directory</a> or visit <code class="mono">/pkg/&lt;name&gt;/</code> to inspect versions, READMEs, and JSON metadata.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="https://cupx.in/">
+            <img src="https://cupx.in/favicon.svg" alt="CupX logo">
+            <span>CupX</span>
+          </a>
+          <p>Software, tools and ideas.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://cupx.in/#products">Products</a>
+          <a href="https://cupx.in/about">About</a>
+          <a href="https://cupx.in/contact">Contact</a>
+          <a href="https://tools.cupx.in">Tools</a>
+          <a href="https://auth.cupx.in">Account</a>
+          <a href="https://cupx.in/privacy">Privacy</a>
+          <a href="https://cupx.in/terms">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> CupX Corporation. All rights reserved.</span>
+        <a href="https://github.com/erfaisal" target="_blank" rel="noopener">@erfaisal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // CLI Installer Copy
+    const copyBtn = document.getElementById('copyInstallerBtn');
+    const installerCmd = 'irm https://hzz.cupx.in/install/hzz-installer.exe -OutFile hzz-installer.exe; .\\hzz-installer.exe';
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(installerCmd);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      } catch {
+        copyBtn.textContent = 'Failed';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      }
+    });
+
+    // Live Registry Search
+    const ACCENTS = ['#42D045', '#76D0FA', '#FBC494', '#FDFA4A'];
+    let indexedPackages = [];
+
+    const searchBoxWrap = document.getElementById('searchBoxWrap');
+    const searchInput = document.getElementById('pkgSearchInput');
+    const searchDropdown = document.getElementById('searchDropdown');
+    const searchResultsList = document.getElementById('searchResultsList');
+    const searchMatchCount = document.getElementById('searchMatchCount');
+    const searchViewAllLink = document.getElementById('searchViewAllLink');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    fetch('./search.json')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        indexedPackages = Array.isArray(data) ? data : [];
+        if (indexedPackages.length) {
+          searchInput.placeholder = `Search ${indexedPackages.length} packages in HZZ registry...`;
+        }
+      })
+      .catch(() => {});
+
+    function renderDropdown(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        searchDropdown.classList.remove('open');
+        return;
+      }
+
+      const matches = indexedPackages.filter((p) =>
+        (p.name || '').toLowerCase().includes(q) ||
+        (p.author || '').toLowerCase().includes(q) ||
+        (p.description || '').toLowerCase().includes(q)
+      );
+
+      searchMatchCount.textContent = `${matches.length} ${matches.length === 1 ? 'package' : 'packages'} found`;
+      searchViewAllLink.href = `/pkg?q=${encodeURIComponent(query.trim())}`;
+
+      if (!matches.length) {
+        searchResultsList.innerHTML = `<div class="search-empty">No packages matching "<strong>${escapeHtml(query.trim())}</strong>".</div>`;
+      } else {
+        searchResultsList.innerHTML = matches.slice(0, 6).map((pkg, i) => {
+          const accent = ACCENTS[i % ACCENTS.length];
+          const cmd = `hzz install ${pkg.name}`;
+          return `
+            <a href="/pkg/${encodeURIComponent(pkg.name)}/" class="search-item">
+              <div class="search-item-info">
+                <div class="search-item-top">
+                  <span class="search-item-name">${escapeHtml(pkg.name)}</span>
+                  <span class="search-item-ver mono" style="background: ${accent};">v${escapeHtml(pkg.version || '0.1.0')}</span>
+                </div>
+                <div class="search-item-desc">${escapeHtml(pkg.description || 'Python package on CupX HZZ')}</div>
+              </div>
+              <div class="search-item-actions">
+                <button type="button" class="search-copy-cmd" data-cmd="${escapeHtml(cmd)}">Copy CLI</button>
+              </div>
+            </a>
+          `;
+        }).join('');
+      }
+
+      searchDropdown.classList.add('open');
+    }
+
+    searchInput.addEventListener('input', () => renderDropdown(searchInput.value));
+    searchInput.addEventListener('focus', () => {
+      if (searchInput.value.trim()) renderDropdown(searchInput.value);
+    });
+
+    searchResultsList.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-cmd]');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        await navigator.clipboard.writeText(btn.getAttribute('data-cmd'));
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1300);
+      } catch {}
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchBoxWrap.contains(e.target)) {
+        searchDropdown.classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape') {
+        searchDropdown.classList.remove('open');
+        searchInput.blur();
+      }
+    });
+  </script>
 </body>
 </html>
